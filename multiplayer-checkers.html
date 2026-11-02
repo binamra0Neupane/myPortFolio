@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f3">
+  <meta name="description" content="A browser-based checkers interface that keeps two players connected over WebSockets.">
+  <title>Multiplayer checkers — Binamra Neupane</title>
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+  <a class="brand" href="index.html" aria-label="Binamra Neupane, portfolio home"><img src="assets/monogram.svg" alt="" width="32" height="32">Binamra Neupane</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="#contact">Contact <span class="out" aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="case wrap" id="main">
+  <a class="back" href="index.html#work">← All projects</a>
+  <div class="case-head"><p class="tagline">Project 02 / Real-time web / 2025</p>
+    <h1>Multiplayer checkers</h1><p class="case-deck">I worked on the front end of a team-built checkers game, connecting player actions in the browser to a Java game server.</p></div>
+  <div class="case-spread"><div><figure class="case-figure"><div class="art"><img src="assets/checkers.svg" alt="Illustrated isometric checkers board with two sets of pieces." width="600" height="310"></div><figcaption>Board study for the project. The illustration shows a mid-game position.</figcaption></figure>
+    <dl class="case-notes"><div><dt>Role</dt><dd>Front-end developer</dd></div><div><dt>Tools &amp; methods</dt><dd>JavaScript, WebSockets, HTML/CSS</dd></div></dl></div>
+    <div class="case-body"><section><h2>The shared board</h2><p>Two players see the same game from separate browsers. The front end has to send each action to the correct game and display the state returned by the server.</p></section><section><h2>My contribution</h2><p>I developed the front-end module and worked with teammates on the interface between the browser and back-end game logic. We used WebSockets to exchange updates during play.</p></section><section><h2>An implementation detail</h2><p>Moves are only part of the conversation. The client also sends draw offers and resignations. Those messages carry the game ID and the current player so the server can handle the action in context.</p></section></div>
+  </div>
+  <a class="next" href="constraint-cookbook.html"><span class="micro">Next project</span><strong>Constraint-based cookbook <span aria-hidden="true">→</span></strong></a>
+</main>
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap"><div><p class="section-label">Contact</p><h2 id="contact-title">Get in touch.</h2></div>
+  <a class="email" href="mailto:n004binamra@gmail.com">n004binamra@gmail.com <span aria-hidden="true">↗</span></a></div>
+</section>
+<footer class="foot wrap"><span>© 2026 Binamra Neupane</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
