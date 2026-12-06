@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F6F9">
+  <meta name="description" content="A LEGO SPIKE robot that learns to distinguish slopes, wheel slip, and blocked motion from onboard sensor data.">
+  <title>Learning-Based Terrain Classification - Binamra Neupane</title>
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+  <a class="brand" href="index.html" aria-label="Binamra Neupane, portfolio home"><img src="assets/monogram.svg" alt="" width="32" height="32">Binamra Neupane</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="#contact">Contact <span class="out" aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="case wrap" id="main">
+  <a class="back" href="index.html#work">← All projects</a>
+  <div class="case-head">
+    <p class="tagline">Autonomous Robots / 2026 / In progress</p>
+    <h1>Learning-Based Terrain Classification</h1>
+    <p class="case-deck">A LEGO SPIKE robot that learns to distinguish slopes, wheel slip, and blocked motion from onboard sensor data.</p>
+  </div>
+  <div class="case-spread">
+    <div>
+      <figure class="case-figure">
+        <div class="art photo-art"><img src="terrainClassificationModel.png" alt="Rendered LEGO SPIKE rover with a yellow deck, pink supports, and a large treaded rear wheel" width="1536" height="1024" decoding="async"></div>
+        <figcaption>LEGO SPIKE rover render</figcaption>
+      </figure>
+      <div class="case-figure">
+        <fieldset class="terrain-demo">
+          <legend>Explore the test conditions</legend>
+          <input type="radio" name="terrain" id="terrain-level" checked><label for="terrain-level">Level</label>
+          <input type="radio" name="terrain" id="terrain-up"><label for="terrain-up">Uphill</label>
+          <input type="radio" name="terrain" id="terrain-down"><label for="terrain-down">Downhill</label>
+          <input type="radio" name="terrain" id="terrain-slip"><label for="terrain-slip">Wheel slip</label>
+          <input type="radio" name="terrain" id="terrain-blocked"><label for="terrain-blocked">Blocked</label>
+          <div class="terrain-stage" aria-hidden="true">
+            <div class="terrain-track">
+              <div class="terrain-rover"><span></span><i></i><i></i></div>
+              <div class="terrain-barrier"></div>
+            </div>
+          </div>
+          <div class="terrain-readout">
+            <p data-terrain="level">On level ground, the encoders register wheel rotation as the robot moves forward.</p>
+            <p data-terrain="up">On the climb, the robot pitches nose-up. The traction mat helps the drive wheels grip the ramp.</p>
+            <p data-terrain="down">On the descent, the robot pitches nose-down while continuing forward.</p>
+            <p data-terrain="slip">On smooth wood, the wheels can spin while the chassis makes little progress.</p>
+            <p data-terrain="blocked">When an obstacle stops the chassis, the drive wheels may stall or slip depending on traction.</p>
+          </div>
+        </fieldset>
+      </div>
+      <dl class="case-notes">
+        <div><dt>Course</dt><dd>CSE 4360</dd></div>
+        <div><dt>Tools &amp; methods</dt><dd>LEGO SPIKE, IMU, motor encoders, KNN</dd></div>
+      </dl>
+    </div>
+    <div class="case-body">
+      <section><h2>Designing for the ramp</h2><p>Our team is building a LEGO SPIKE robot for the Autonomous Robots final project. The rear-driven prototype tipped backward during uphill testing. The course ramp uses a board raised on two 3.5-inch blocks. A WowRobot mat adds traction for climbs, and the smooth board provides a surface for collecting wheel-slip examples.</p></section>
+      <section><h2>Turning measurements into features</h2><p>The plan is to label repeated runs and use accelerometer, gyroscope, and drive-motor measurements as inputs to a k-nearest neighbors classifier. The feature choices include summaries such as the mean and standard deviation over a short window. Comparing motor readings with body motion can help distinguish normal travel from wheel slip or a blocked robot.</p></section>
+      <section><h2>Testing on new runs</h2><p>The goal is for the robot to classify its current condition from onboard measurements. We plan to evaluate it on trials held out from training, report the percentage classified correctly, and identify which conditions it confuses most often.</p></section>
+      <details><summary>Which conditions will it classify?</summary><p>Level travel, uphill travel, downhill travel, wheel slip, and blocked motion. The course brief uses a traction mat for ramp climbing and smooth wood for slip examples.</p></details>
+    </div>
+  </div>
+  <a class="next" href="multiplayer-checkers.html"><span class="micro">Next project</span><strong>Multiplayer checkers <span aria-hidden="true">→</span></strong></a>
+</main>
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap"><div><p class="section-label">Contact</p><h2 id="contact-title">Get in touch.</h2></div>
+  <a class="email" href="mailto:n004binamra@gmail.com">n004binamra@gmail.com <span aria-hidden="true">↗</span></a></div>
+</section>
+<footer class="foot wrap"><span>© 2026 Binamra Neupane</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

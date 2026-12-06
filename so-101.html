@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F6F9">
+  <meta name="description" content="Forward and inverse kinematics for a five-joint arm, with RRT motion planning for obstacle avoidance.">
+  <title>SO-101 Robot Arm - Binamra Neupane</title>
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+  <a class="brand" href="index.html" aria-label="Binamra Neupane, portfolio home"><img src="assets/monogram.svg" alt="" width="32" height="32">Binamra Neupane</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="#contact">Contact <span class="out" aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="case wrap" id="main">
+  <a class="back" href="index.html#work">← All projects</a>
+  <div class="case-head">
+    <p class="tagline">Autonomous Robots / 2026</p>
+    <h1>SO-101 Robot Arm</h1>
+    <p class="case-deck">Forward and inverse kinematics for a five-joint arm, with RRT motion planning for obstacle avoidance.</p>
+  </div>
+  <div class="case-spread">
+    <div>
+      <figure class="case-figure">
+        <div class="art card-art schematic schematic-arm" aria-hidden="true"><span class="arm-base"></span><span class="arm-lower"></span><span class="arm-upper"></span><span class="arm-wrist"></span><span class="arm-joint shoulder"></span><span class="arm-joint elbow"></span><span class="arm-joint wrist"></span></div>
+        <figcaption>A schematic of the arm’s links and joints.</figcaption>
+      </figure>
+      <dl class="case-notes">
+        <div><dt>Course</dt><dd>CSE 4360</dd></div>
+        <div><dt>Tools &amp; methods</dt><dd>Python, NumPy, LeRobot, RRT</dd></div>
+      </dl>
+    </div>
+    <div class="case-body">
+      <section><h2>From target to joint angles</h2><p>I used forward kinematics to compute the gripper position from the joint angles. For inverse kinematics, I calculated the base, shoulder, and elbow angles needed to reach a target and set the wrist pitch to keep the gripper pointing down.</p></section>
+      <section><h2>Planning around obstacles</h2><p>In Lab 2, we used a rapidly exploring random tree (RRT) to search for a path around obstacles. The inverse kinematics solver gives the arm a goal configuration, and the planner searches for a way to reach it.</p></section>
+      <section><h2>Verifying the solver</h2><p>My kinematics implementation passed all 100 tests. For a reachable target, I checked the inverse solution by feeding the returned angles back through forward kinematics.</p></section>
+      <details><summary>What makes a target unreachable?</summary><p>A target can require joint angles outside the arm’s allowed range. The solver checks those limits before returning a usable configuration.</p></details>
+    </div>
+  </div>
+  <a class="next" href="terrain-classification.html"><span class="micro">Next project</span><strong>Learning-Based Terrain Classification <span aria-hidden="true">→</span></strong></a>
+</main>
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap"><div><p class="section-label">Contact</p><h2 id="contact-title">Get in touch.</h2></div>
+  <a class="email" href="mailto:n004binamra@gmail.com">n004binamra@gmail.com <span aria-hidden="true">↗</span></a></div>
+</section>
+<footer class="foot wrap"><span>© 2026 Binamra Neupane</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
