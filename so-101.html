@@ -8,7 +8,6 @@
   <title>SO-101 Robot Arm - Binamra Neupane</title>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <script src="project-report.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -25,12 +24,11 @@
     <h1>SO-101 Robot Arm</h1>
     <p class="case-deck">Forward and inverse kinematics for a five-joint arm, with RRT motion planning for obstacle avoidance.</p>
   </div>
-  <button class="report-button" type="button" aria-haspopup="dialog" aria-controls="project-report" hidden>Learn In-Depth about the project</button>
   <div class="case-spread">
     <div>
       <figure class="case-figure">
         <div class="art card-art photo-art"><img src="assets/so-101-render.png" alt="Studio render of the orange SO-101 robot arm with its gripper open" width="1536" height="1024" decoding="async"></div>
-        <figcaption>Studio render of the SO-101 robot arm.</figcaption>
+        <figcaption>A schematic of the arm’s links and joints.</figcaption>
       </figure>
       <dl class="case-notes">
         <div><dt>Course</dt><dd>CSE 4360</dd></div>
@@ -45,23 +43,6 @@
     </div>
   </div>
   <a class="next" href="terrain-classification.html"><span class="micro">Next project</span><strong>Learning-Based Terrain Classification <span aria-hidden="true">→</span></strong></a>
-  <dialog class="project-report" id="project-report" aria-labelledby="project-report-title">
-    <form method="dialog" class="report-close">
-      <button type="submit" autofocus>Close</button>
-    </form>
-    <h2 id="project-report-title">SO-101 Robot Arm report</h2>
-    <dl class="report-facts">
-      <div><dt>Course</dt><dd>CSE 4360</dd></div>
-      <div><dt>My role</dt><dd>Kinematics implementation and Lab 2 path planning</dd></div>
-    </dl>
-    <div class="report-sections">
-      <section><h3>Lab objective</h3><p>The SO-101 arm lab ties together two tasks. The first is to calculate the joint angles that place the gripper at a requested 3D point. The second is to plan a sequence of joint configurations that gets the arm there around obstacles. I implemented the kinematics in Python with NumPy.</p></section>
-      <section><h3>Forward and inverse kinematics</h3><p>Forward kinematics predicts gripper position from the five joint angles. For inverse kinematics, I calculated the base rotation from the target’s horizontal coordinates and solved the shoulder and elbow geometry using the distance to the target. Wrist flex compensates for the shoulder and elbow angles to keep the gripper pointing down. The solver checks the physical joint limits before returning a usable configuration.</p></section>
-      <section><h3>Obstacle-aware planning</h3><p>In Lab 2, we used a rapidly exploring random tree (RRT) to search in joint configuration space. The inverse kinematics solver supplies the goal configuration. The planner extends a tree from the starting configuration through candidate arm poses and uses collision checks to decide which proposed motions it can accept.</p></section>
-      <section><h3>Numerical verification</h3><p>My kinematics implementation passed all 100 tests. For a reachable target near (0.230, −0.090, 0.060), I fed the returned angles through forward kinematics and recovered the target to floating-point precision. I also checked a case that required base rotation beyond its permitted range.</p></section>
-      <section><h3>What the checks establish</h3><p>The kinematics checks establish whether there is a joint configuration for the requested position. Path planning answers whether the arm can move to that configuration from its current pose while avoiding nearby obstacles. That distinction matters when a target is within reach but the direct movement would collide.</p></section>
-    </div>
-  </dialog>
 </main>
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap"><div><p class="section-label">Contact</p><h2 id="contact-title">Get in touch.</h2></div>

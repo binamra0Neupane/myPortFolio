@@ -8,7 +8,6 @@
   <title>Learning-Based Terrain Classification - Binamra Neupane</title>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <script src="project-report.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +24,6 @@
     <h1>Learning-Based Terrain Classification</h1>
     <p class="case-deck">A LEGO SPIKE robot that learns to distinguish slopes, wheel slip, and blocked motion from onboard sensor data.</p>
   </div>
-  <button class="report-button" type="button" aria-haspopup="dialog" aria-controls="project-report" hidden>Learn In-Depth about the project</button>
   <div class="case-spread">
     <div>
       <figure class="case-figure">
@@ -68,24 +66,6 @@
     </div>
   </div>
   <a class="next" href="multiplayer-checkers.html"><span class="micro">Next project</span><strong>Multiplayer checkers <span aria-hidden="true">→</span></strong></a>
-  <dialog class="project-report" id="project-report" aria-labelledby="project-report-title">
-    <form method="dialog" class="report-close">
-      <button type="submit" autofocus>Close</button>
-    </form>
-    <h2 id="project-report-title">Learning-Based Terrain Classification report</h2>
-    <dl class="report-facts">
-      <div><dt>Course</dt><dd>CSE 4360</dd></div>
-      <div><dt>Project format</dt><dd>Team final project</dd></div>
-      <div><dt>Status</dt><dd>In progress</dd></div>
-    </dl>
-    <div class="report-sections">
-      <section><h3>Project objective</h3><p>This CSE 4360 final project uses a LEGO SPIKE rover to classify five conditions from onboard sensor measurements: level travel, uphill travel, downhill travel, wheel slip, and blocked motion. Inclines mainly change the orientation of the chassis. Slip and blockage can produce a mismatch between wheel motion and the movement of the chassis.</p></section>
-      <section><h3>Ramp and rover design</h3><p>We built a ramp using a smooth board and two 3.5-inch blocks. A WowRobot mat improves traction for uphill trials, while the smooth board provides a surface for slip trials. The rear-driven prototype tipped backward during early uphill testing. Lowering the center of mass and moving it farther ahead of the rear axle are design options for improving stability while preserving traction at the drive wheels.</p></section>
-      <section><h3>Collecting useful measurements</h3><p>Our plan is to record repeated, labeled runs using the SPIKE accelerometer, gyroscope, and drive-motor encoders. A short window of samples can capture pitch and changes in body motion alongside wheel rotation. During slip, the wheels can rotate with little chassis movement. During a blocked trial, the chassis stays in place and the wheels may stall or slip depending on traction.</p></section>
-      <section><h3>Feature extraction and prediction</h3><p>The proposed k-nearest neighbors classifier compares each new sensor window with labeled examples. Candidate features include window means and standard deviations for inertial and encoder measurements. The predicted class comes from the labels of the closest examples in feature space.</p></section>
-      <section><h3>Evaluation plan</h3><p>We plan to hold out whole runs for evaluation, which keeps neighboring samples from the same run from appearing in training and testing. Overall accuracy will summarize performance, while a confusion matrix will show where the classifier mixes up specific conditions, such as slip and blockage. The project is in progress.</p></section>
-    </div>
-  </dialog>
 </main>
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap"><div><p class="section-label">Contact</p><h2 id="contact-title">Get in touch.</h2></div>

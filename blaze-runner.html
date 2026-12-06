@@ -8,7 +8,6 @@
   <title>Blaze Runner v2.0 — Binamra Neupane</title>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <script src="project-report.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,28 +21,11 @@
   <a class="back" href="index.html#work">← All projects</a>
   <div class="case-head"><p class="tagline">Project 01 / Robotics / 2026</p>
     <h1>Blaze Runner v2.0</h1><p class="case-deck">On a four-person senior-design team, I worked on the path from an obstacle reading to a motor stop.</p></div>
-  <button class="report-button" type="button" aria-haspopup="dialog" aria-controls="project-report" hidden>Learn In-Depth about the project</button>
   <div class="case-spread"><div><figure class="case-figure"><div class="art art-rover"><img class="rover-emblem" src="assets/blaze-runner-team-art.webp" alt="Team artwork showing the orange and black Blaze Runner wagon." width="600" height="310"></div><figcaption>Blaze Runner team artwork from our second sprint review.</figcaption></figure>
     <dl class="case-notes"><div><dt>Role</dt><dd>Team developer</dd></div><div><dt>Tools &amp; methods</dt><dd>ROS 2, ESP32, Android</dd></div></dl></div>
     <div class="case-body"><section><h2>The wagon</h2><p>Blaze Runner v2.0 is a UT Arlington senior-design project. Before the wagon could follow a person or navigate toward a destination, our team needed a dependable way to drive it manually and bring it to a halt.</p></section><section><h2>My contribution</h2><p>I shared responsibility for obstacle sensing and manual control. We connected LiDAR and ultrasonic readings in ROS 2 to the obstacle-stop logic and worked on the Android controls for movement, halt, and disconnect.</p></section><section><h2>What we tested</h2><p>Our second sprint included a demonstration of obstacle detection and halting. We identified stale sensor readings and lost commands as cases for further verification before extending the wagon’s autonomous behavior.</p></section><figure class="app-figure"><img src="assets/wagon-android-control.webp" alt="BlazeWagon Android interface with movement buttons and a red emergency stop button." width="384" height="770"><figcaption>Our Android manual-control screen brings movement, halt, and emergency stop into one view.</figcaption></figure></div>
   </div>
   <a class="next" href="so-101.html"><span class="micro">Next project</span><strong>SO-101 Robot Arm <span aria-hidden="true">→</span></strong></a>
-  <dialog class="project-report" id="project-report" aria-labelledby="project-report-title">
-    <form method="dialog" class="report-close">
-      <button type="submit" autofocus>Close</button>
-    </form>
-    <h2 id="project-report-title">Blaze Runner v2.0 report</h2>
-    <dl class="report-facts">
-      <div><dt>Course</dt><dd>UT Arlington Senior Design</dd></div>
-    </dl>
-    <div class="report-sections">
-      <section><h3>Design brief</h3><p>Blaze Runner v2.0 reuses an existing wagon chassis for a UT Arlington Senior Design project. The design targets indoor and outdoor operation with at least 50 pounds of payload. Early demonstrations focused on manual driving and obstacle stopping, the foundation for later autonomous modes.</p></section>
-      <section><h3>Control and sensing</h3><p>The Android app sends manual commands over Bluetooth to the ESP32. The wagon uses a Sabertooth 2×32 motor driver, and a Raspberry Pi 5 running ROS 2 Jazzy handles onboard sensing. The RPLIDAR and two ultrasonic sensors provide obstacle measurements. A mode and safety subsystem can request a stop based on those readings.</p></section>
-      <section><h3>Android controls</h3><p>I worked on Bluetooth command handling, connection cleanup, touchscreen and gamepad control, and emergency-stop behavior in the Kotlin app. The gamepad supports free steering and an optional direction lock that lets the operator choose forward or reverse before steering. A Bluetooth drop activates the emergency-stop state. Resuming after reconnection requires a fresh movement command.</p></section>
-      <section><h3>Testing and recovery</h3><p>We demonstrated obstacle detection and halting during Sprint 2. Stale sensor readings and loss of commands were identified for further verification. A brief power interruption also exposed an issue with the app’s reset and reconnection flow, giving us a concrete case to evaluate alongside normal stopping.</p></section>
-      <section><h3>Autonomy and my documentation work</h3><p>The architecture specifies ultra-wideband ranging for person following, with obstacle processing able to request a stop. GPS navigation was a stretch goal. I also edited all three design documents in Overleaf, including the architecture and detailed design descriptions of subsystem interfaces and safety behavior.</p></section>
-    </div>
-  </dialog>
 </main>
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap"><div><p class="section-label">Contact</p><h2 id="contact-title">Get in touch.</h2></div>
