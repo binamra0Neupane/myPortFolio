@@ -8,6 +8,7 @@
   <title>The Magnets problem — Binamra Neupane</title>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="project-report.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -21,11 +22,29 @@
   <a class="back" href="index.html#work">← All projects</a>
   <div class="case-head"><p class="tagline">Project 04 / Algorithms research / 2024</p>
     <h1>The Magnets problem</h1><p class="case-deck">Can a collection of letter magnets form words from a fixed vocabulary while using every magnet exactly once?</p></div>
+  <button class="report-button" type="button" aria-haspopup="dialog" aria-controls="project-report" hidden>Learn In-Depth about the project</button>
   <div class="case-spread"><div><figure class="case-figure"><div class="art"><img src="assets/matching.svg" alt="Three groups of points connected by three disjoint triples in a matching diagram." width="600" height="310"></div><figcaption>A three-dimensional matching example. Each selected triple uses one point from each set, and every point is used once.</figcaption></figure>
     <dl class="case-notes"><div><dt>Role</dt><dd>Research lead and author</dd></div><div><dt>Tools &amp; methods</dt><dd>Complexity theory, 3D matching, LaTeX</dd></div></dl></div>
     <div class="case-body"><section><h2>The puzzle</h2><p>The input is a collection of symbols and a vocabulary. A solution must choose valid words and use every available symbol exactly once. Checking a proposed solution is straightforward. Finding one is the harder question.</p></section><section><h2>The reduction</h2><p>My report maps each element of three disjoint sets to a symbol and each allowed triple to a three-symbol word. A selection of words that uses every symbol once then corresponds to a perfect three-dimensional matching.</p></section><section><h2>The report</h2><p>I wrote up the construction in an IEEE-style technical report for honors coursework at UT Arlington. The argument combines a polynomial-time verification procedure with the reduction from three-dimensional matching to establish NP-completeness.</p></section></div>
   </div>
   <a class="next" href="blaze-runner.html"><span class="micro">Next project</span><strong>Blaze Runner v2.0 <span aria-hidden="true">→</span></strong></a>
+  <dialog class="project-report" id="project-report" aria-labelledby="project-report-title">
+    <form method="dialog" class="report-close">
+      <button type="submit" autofocus>Close</button>
+    </form>
+    <h2 id="project-report-title">The Magnets problem report</h2>
+    <dl class="report-facts">
+      <div><dt>Academic context</dt><dd>UT Arlington honors coursework</dd></div>
+      <div><dt>My role</dt><dd>Research lead and report author</dd></div>
+    </dl>
+    <div class="report-sections">
+      <section><h3>Problem definition</h3><p>The Magnets problem asks whether a collection of letter magnets can be rearranged into words from a fixed vocabulary while using each magnet exactly once. Repeated letters matter because the input is a multiset, so a solution has to match the number of copies of each symbol as well as the vocabulary.</p></section>
+      <section><h3>Membership in NP</h3><p>A proposed list of words is a certificate. A verifier checks that each selected word is in the vocabulary, counts the symbols across all selected words, and compares those counts with the magnet inventory. These checks take polynomial time in the size of the instance and certificate.</p></section>
+      <section><h3>Reduction from three-dimensional matching</h3><p>The source instance contains three disjoint sets and a collection of allowed triples, each taking one element from each set. I assign a distinct symbol to each element and provide one magnet for that symbol. Every allowed triple becomes a vocabulary word containing its three symbols. The inventory and vocabulary can be constructed in polynomial time.</p></section>
+      <section><h3>Why the reduction works in both directions</h3><p>If the source instance has a perfect matching, selecting the corresponding words consumes each magnet exactly once because each element belongs to exactly one selected triple. If the constructed puzzle has a valid word selection, converting those words back into triples produces a perfect matching because every element appears exactly once.</p></section>
+      <section><h3>Result and deliverable</h3><p>The reduction establishes NP-hardness. Combined with the polynomial-time verifier, it establishes NP-completeness for the problem formulation in the report. I presented the construction, the two-way correctness argument, and the complexity analysis in an IEEE-style LaTeX report for UT Arlington honors coursework.</p></section>
+    </div>
+  </dialog>
 </main>
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap"><div><p class="section-label">Contact</p><h2 id="contact-title">Get in touch.</h2></div>

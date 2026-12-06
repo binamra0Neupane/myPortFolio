@@ -8,6 +8,7 @@
   <title>Constraint-based cookbook — Binamra Neupane</title>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="project-report.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -21,11 +22,29 @@
   <a class="back" href="index.html#work">← All projects</a>
   <div class="case-head"><p class="tagline">Project 03 / Web application / 2026</p>
     <h1>Constraint-based cookbook</h1><p class="case-deck">I built recipe-matching logic around a practical question. Given the ingredients already at home, what can someone cook?</p></div>
+  <button class="report-button" type="button" aria-haspopup="dialog" aria-controls="project-report" hidden>Learn In-Depth about the project</button>
   <div class="case-spread"><div><figure class="case-figure"><div class="art"><img src="assets/cookbook.svg" alt="Layered recipe index cards with an illustrated tomato and a pantry index label." width="600" height="310"></div><figcaption>Recipe-card illustration inspired by the app’s ingredient-first search.</figcaption></figure>
     <dl class="case-notes"><div><dt>Role</dt><dd>Application developer</dd></div><div><dt>Tools &amp; methods</dt><dd>Python, Flask, TheMealDB API</dd></div></dl></div>
     <div class="case-body"><section><h2>Starting with the pantry</h2><p>A recipe search can turn into a shopping list when a result calls for ingredients the cook doesn’t have. This object-oriented programming project takes the available ingredients and dietary filters as the starting point.</p></section><section><h2>My contribution</h2><p>I developed the data models and filtering logic in a Flask application that uses recipe data from TheMealDB. The models connect the user’s constraints to information in each recipe.</p></section><section><h2>The user flow</h2><p>A cook enters their ingredients, applies dietary filters, and reviews matching recipes. Opening a result gives them the recipe details in the same application.</p></section></div>
   </div>
   <a class="next" href="magnets-problem.html"><span class="micro">Next project</span><strong>The Magnets problem <span aria-hidden="true">→</span></strong></a>
+  <dialog class="project-report" id="project-report" aria-labelledby="project-report-title">
+    <form method="dialog" class="report-close">
+      <button type="submit" autofocus>Close</button>
+    </form>
+    <h2 id="project-report-title">Constraint-based cookbook report</h2>
+    <dl class="report-facts">
+      <div><dt>Course</dt><dd>Object-Oriented Programming</dd></div>
+      <div><dt>My role</dt><dd>Application developer</dd></div>
+    </dl>
+    <div class="report-sections">
+      <section><h3>Problem and user workflow</h3><p>The Constraint-based Cookbook is an Object-Oriented Programming project that starts with the ingredients a cook already has. The cook enters pantry items, applies dietary filters, and reviews matching recipes. Opening a result shows the recipe details within the same application.</p></section>
+      <section><h3>Application design</h3><p>The application uses Python and Flask with recipe data from TheMealDB. Flask handles the web application flow, and the application’s data models connect recipe information to the conditions entered by the cook.</p></section>
+      <section><h3>Constraint matching</h3><p>Pantry inputs describe the ingredients available for cooking. Dietary filters add requirements a recipe should satisfy. The filtering logic evaluates those two types of input before a recipe is shown as a match.</p></section>
+      <section><h3>My implementation</h3><p>I developed the data models and the filtering logic. The models give the recipe information and the cook’s constraints a common structure for comparison. The filtering logic uses that structure when deciding which recipes to return.</p></section>
+      <section><h3>Example interaction</h3><p>A cook can enter the ingredients they have and choose a dietary filter before submitting the search. The app evaluates candidate recipes against those inputs, displays the resulting matches, and lets the cook open the details for a selected recipe.</p></section>
+    </div>
+  </dialog>
 </main>
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap"><div><p class="section-label">Contact</p><h2 id="contact-title">Get in touch.</h2></div>

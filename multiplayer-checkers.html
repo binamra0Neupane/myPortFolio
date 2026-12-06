@@ -8,6 +8,7 @@
   <title>Multiplayer checkers — Binamra Neupane</title>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="project-report.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -21,11 +22,29 @@
   <a class="back" href="index.html#work">← All projects</a>
   <div class="case-head"><p class="tagline">Project 02 / Real-time web / 2025</p>
     <h1>Multiplayer checkers</h1><p class="case-deck">I worked on the front end of a team-built checkers game, connecting player actions in the browser to a Java game server.</p></div>
+  <button class="report-button" type="button" aria-haspopup="dialog" aria-controls="project-report" hidden>Learn In-Depth about the project</button>
   <div class="case-spread"><div><figure class="case-figure"><div class="art"><img src="assets/checkers.svg" alt="Illustrated isometric checkers board with two sets of pieces." width="600" height="310"></div><figcaption>Board study for the project. The illustration shows a mid-game position.</figcaption></figure>
     <dl class="case-notes"><div><dt>Role</dt><dd>Front-end developer</dd></div><div><dt>Tools &amp; methods</dt><dd>JavaScript, WebSockets, HTML/CSS</dd></div></dl></div>
     <div class="case-body"><section><h2>The shared board</h2><p>Two players see the same game from separate browsers. The front end has to send each action to the correct game and display the state returned by the server.</p></section><section><h2>My contribution</h2><p>I developed the front-end module and worked with teammates on the interface between the browser and back-end game logic. We used WebSockets to exchange updates during play.</p></section><section><h2>An implementation detail</h2><p>Moves are only part of the conversation. The client also sends draw offers and resignations. Those messages carry the game ID and the current player so the server can handle the action in context.</p></section></div>
   </div>
   <a class="next" href="constraint-cookbook.html"><span class="micro">Next project</span><strong>Constraint-based cookbook <span aria-hidden="true">→</span></strong></a>
+  <dialog class="project-report" id="project-report" aria-labelledby="project-report-title">
+    <form method="dialog" class="report-close">
+      <button type="submit" autofocus>Close</button>
+    </form>
+    <h2 id="project-report-title">Multiplayer checkers report</h2>
+    <dl class="report-facts">
+      <div><dt>Project format</dt><dd>Team software project</dd></div>
+      <div><dt>My role</dt><dd>Front-end developer</dd></div>
+    </dl>
+    <div class="report-sections">
+      <section><h3>Project objective</h3><p>Multiplayer Checkers lets two players use separate browsers to play the same match. The browser interface has to deliver each action to the right game and display the state returned by the Java server.</p></section>
+      <section><h3>Browser implementation</h3><p>I built the front-end module in JavaScript, HTML, and CSS. It turns player input into requests for the Java server and uses the resulting server state to update the visible game. My work included defining the handoff between the browser interaction and the back-end game logic.</p></section>
+      <section><h3>Real-time communication</h3><p>The browser and server exchange updates over WebSockets. Client messages carry the game ID and current player. Those fields give the server context for applying the action to the correct match and for interpreting which player initiated it.</p></section>
+      <section><h3>Board actions and match actions</h3><p>Moving a piece changes the board. Offering a draw or resigning affects the match itself. The browser sends all of these actions with the same game and player context, so they can be processed by the appropriate back-end logic.</p></section>
+      <section><h3>End-to-end interaction</h3><p>When a player makes a move, the browser sends the action over the socket. The server processes it for that match and returns an updated game state. Each browser then uses that state to display the same board. Match-level actions use the same connection.</p></section>
+    </div>
+  </dialog>
 </main>
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap"><div><p class="section-label">Contact</p><h2 id="contact-title">Get in touch.</h2></div>
